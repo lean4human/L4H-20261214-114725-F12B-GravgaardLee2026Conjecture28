@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "46a6e9e48ebd68ccbc50e2187fa0cc787e2005b76c38379a6014bcd6377f3300",
-      "source": {
-        "revision": "c4701030637af95c301deba3faaf06bf1f7c8823",
-        "path": "README.md",
-        "sha256": "31e066dc38e5a1a0dd3c76b1a09fd68c190539a60d06be385d21a290dc48b1db",
-        "authors": [
-          "Maiken Gravgaard",
-          "Ying Wai Lee"
-        ],
-        "locator": "§2.1, Conjecture 2.8, printed and PDF p. 9. The set congruence convention and regular continued-fraction classes are defined on pp. 1–2, §§1 and 1.1.",
-        "prior_credit": "Gravgaard and Lee state this as Conjecture 2.8. The cited TrureTuring declaration refutes the full conjecture by excluding the zero residue of the mixed sumset.\nGravgaard 与 Lee 将此命题列为猜想 2.8。所引 TrureTuring 声明证明混合和集遗漏零剩余类，从而否证完整猜想。"
-      },
       "reading": {
         "en": {
           "statement": "For each $k\\in\\mathbb N$, let $F_{\\le k}$ be the set of values of infinite regular continued fractions $[a_1,a_2,\\ldots]$ with $1\\le a_n\\le k$ for every $n$. Set $B=\\bigcup_{k\\in\\mathbb N}F_{\\le k}$.\n\nDoes the mixed sumset cover every residue class modulo one?\n$$\nB+\\bigl([0,1]\\setminus B\\bigr)\\equiv\\mathbb R\\pmod 1.\n$$\nEquivalently, for every $r\\in\\mathbb R$, do there exist $x\\in B$, $y\\in[0,1]\\setminus B$, and $m\\in\\mathbb Z$ such that $x+y=r+m$?",
@@ -36,7 +23,44 @@
           "title": "Gravgaard–Lee 2026 年猜想 2.8（混合连分数和集的模一覆盖）",
           "value": "本题问每个模一剩余类能否表示为一个部分商有界的正则连分数与其闭单位区间补集中某个数之和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The bound k = 0 gives an empty digit class. The finite truncation at index zero is the empty fraction and serves as the base of the recursion. The complement includes 0, 1 and all other rationals in [0,1]. The universal quantifier includes the residue represented by r = 0.",
+        "correspondence": {
+          "conclusion": "The mixed sumset covers every residue modulo one. Equivalently, for each real r, some eligible x and y satisfy x + y = r + m for an integer m.",
+          "correspondence": "The English statement, definitions and citation in the frozen README agree verbatim with the registered English fields. The registered Chinese statement and definitions preserve the digit bounds, limits, closed interval, set difference and all quantifiers. The frozen Lean file agrees byte for byte with the registered Lean statement.",
+          "definitions": "Section 1 defines the Minkowski sum on p. 1 and congruence by equality after addition of ℤ on p. 2. Section 1.1 on p. 2 defines the classes F≤k by infinite regular continued fractions with each positive partial quotient at most k.",
+          "hypotheses": "The first summand is in the union over all digit bounds. The second is in the relative complement of that union in the closed unit interval. The residue representative is any real number.",
+          "reviewer": "site-review-qWgyTmrNwAZ2sZcWJJ7jBm7EzThLiMDBNHRP62fEetQ",
+          "scope": "The proposition is the affirmative coverage claim in Conjecture 2.8. TrureTuring’s result has type ¬ claim and proves the absence of residue zero for the full mixed sumset. Coverage of nonzero residues remains undetermined by this result.",
+          "source_statement": "In §2.1 on printed and PDF p. 9 of arXiv:2506.12513v2, “Conjecture 2.8.” displays \\bigcup_{k\\in\\mathbb N} F_{\\le k} + [0,1] \\setminus \\bigcup_{k\\in\\mathbb N} F_{\\le k} \\equiv \\mathbb R \\pmod 1. The registered HTML locator is https://arxiv.org/html/2506.12513v2#S2.Thmtheorem8."
+        },
+        "dependencies": "The review uses the pinned v2 PDF and text, the frozen README and Lean target, the registered bilingual content and publication receipt, and the fixed TrureTuring source and submitted handoff Solution.lean. The proof comparison is static. The printed locator was checked against the PDF, and the HTML fragment was cross-checked against the saved registration and prior source verification.",
+        "domains": "The bound and digit indices are natural numbers, the digits have zero-based Lean indices with the prescribed positive bounds, the continued-fraction values and residue representatives are real, and the translations are integer-valued.",
+        "evidence": {
+          "audit_sha256": "74029af4dcf1b088ae1b35ade6147a2cd12c6b311e8ef41d727bd8345eeabe25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b63619d4cfc3e171bce9820c1fdaf11ea6a64b5d12ad30d047f90b3b6a614cc6"
+        },
+        "nonvacuity": "The all-ones digit sequence has limit (√5 − 1)/2 and supplies an element of the bounded-digit union at k = 1. Both endpoints supply elements of its relative complement. The zero-residue obstruction concerns this nonempty mixed sumset.",
+        "preparer": "site-publication-c4701030637af95c301deba3faaf06bf1f7c8823",
+        "reviewer": "site-review-qWgyTmrNwAZ2sZcWJJ7jBm7EzThLiMDBNHRP62fEetQ",
+        "source_sha256": "31e066dc38e5a1a0dd3c76b1a09fd68c190539a60d06be385d21a290dc48b1db",
+        "target_digest": "46a6e9e48ebd68ccbc50e2187fa0cc787e2005b76c38379a6014bcd6377f3300"
+      },
+      "source": {
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "§2.1, Conjecture 2.8, printed and PDF p. 9. The set congruence convention and regular continued-fraction classes are defined on pp. 1–2, §§1 and 1.1.",
+        "path": "README.md",
+        "prior_credit": "Gravgaard and Lee state this as Conjecture 2.8. The cited TrureTuring declaration refutes the full conjecture by excluding the zero residue of the mixed sumset.\nGravgaard 与 Lee 将此命题列为猜想 2.8。所引 TrureTuring 声明证明混合和集遗漏零剩余类，从而否证完整猜想。",
+        "revision": "c4701030637af95c301deba3faaf06bf1f7c8823",
+        "sha256": "31e066dc38e5a1a0dd3c76b1a09fd68c190539a60d06be385d21a290dc48b1db"
+      },
+      "state": "ready",
+      "target_digest": "46a6e9e48ebd68ccbc50e2187fa0cc787e2005b76c38379a6014bcd6377f3300"
     }
   }
 }
