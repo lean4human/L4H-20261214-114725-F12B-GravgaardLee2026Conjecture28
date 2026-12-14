@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero supplies only the base value. Length one is the reciprocal of the first digit, and the finite value 1 for first digit 1 does not imply that 1 belongs to the limit set.",
+      "clause": "finite-truncations",
+      "conclusion": "Index 0 in Lean is the paper’s a₁. Shifting j to j + 1 removes exactly the first digit, and Tendsto along atTop expresses the limit of the finite truncations.",
+      "definitions": "The empty fraction is 0. The next truncation is the inverse of the first digit plus the shorter truncation of the shifted sequence.",
+      "dependencies": "Paper §1.1 p. 2, frozen Target.lean lines 7–14, and upstream finiteRegularCF and limit_step at lines 255–258 and 302–314.",
+      "hypotheses": "The enclosing limit set requires every digit to lie in [1,k], so every nonempty truncation has a positive denominator.",
+      "nonvacuity": "The all-ones truncations converge to the positive root of t² + t = 1 in (0,1).",
+      "quantifiers": "finiteRegularCF takes a digit sequence a : ℕ → ℕ and a truncation length n : ℕ.",
+      "scope_and_credit": "The nested reciprocal is the paper’s regular continued fraction. The TrureTuring source uses the same truncation recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 class is empty. Including it in the index set leaves the union over positive bounds unchanged.",
+      "clause": "bounded-digit-union",
+      "conclusion": "The resulting set is B = ⋃ₖ F≤k. The fixed upstream proof identifies the limit and stream descriptions for each k and then for their unions.",
+      "definitions": "limitDigitUnion is the union of the sets of limits of these bounded positive sequences. One bound applies to the entire sequence.",
+      "dependencies": "Paper §1.1 p. 2 and §2.1 p. 9, frozen Target.lean lines 12–14, upstream mem_boundedDigitClass_iff_limit and limitDigitUnion_eq_B at lines 328–375.",
+      "hypotheses": "Tendsto uses the topology of ℝ and the filter of lengths tending to infinity. The digits are all present in the infinite sequence.",
+      "nonvacuity": "With k = 1 the all-ones expansion is admissible and contributes its limit to B.",
+      "quantifiers": "The union ranges over all natural k. For a fixed k and value x, one digit sequence a has 1 ≤ a n ≤ k for every n.",
+      "scope_and_credit": "The authors define the digit classes and use their union in the conjecture. TrureTuring proves equality with the stream-digit union used for reflection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 0 and 1 survive the set difference. For either endpoint y, a first summand in (0,1) gives 0 < x + y < 2.",
+      "clause": "closed-interval-complement",
+      "conclusion": "The Lean membership condition has the same domain as both registered languages. It admits the rationals, including the endpoints, and the irrationals with unbounded partial quotients.",
+      "definitions": "Icc 0 1 is the closed real interval. Set difference removes B from that interval.",
+      "dependencies": "Paper §2.1 p. 9 and §1.1 p. 2, frozen Target.lean line 18, upstream limit_mem_Ioo and add_ne_intCast at lines 283–300 and 206–220.",
+      "hypotheses": "Bounded infinite regular fractions lie in (0,1). The regular expansion of a rational interior point terminates, and an irrational interior point lies in B exactly when its partial quotients have a common bound.",
+      "nonvacuity": "Both endpoints lie in the complement, and B has an element already at bound 1.",
+      "quantifiers": "A witnessing y is drawn from every permitted point of the relative complement, with membership determined after taking the union of all bounded classes.",
+      "scope_and_credit": "The conjecture uses the full closed-interval complement. The TrureTuring exclusion of integer sums applies to every member of that complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 a witness would have an integer sum, allowing every choice of m in the obstruction.",
+      "clause": "integer-translates",
+      "conclusion": "The equation x + y = r + m means the mixed sum represents the same residue as r. The upstream proof gives both implications between this formulation and fractional-part coverage.",
+      "definitions": "Set congruence means A + ℤ = C + ℤ. With C = ℝ, the right side equals ℝ.",
+      "dependencies": "Paper §1 pp. 1–2, frozen Target.lean lines 18–19, and upstream residueCoverage_iff_integer_translates at lines 233–248.",
+      "hypotheses": "Minkowski addition provides a mixed sum x + y. From r = x + y + z with z ∈ ℤ, choose m = −z to obtain the frozen sign convention.",
+      "nonvacuity": "The residue relation is instantiated at every real representative, and adding integers does not change its fractional part.",
+      "quantifiers": "For each real r the target may choose an integer m along with eligible x and y.",
+      "scope_and_credit": "The set-congruence convention is the authors’. TrureTuring formalizes the fractional-part equivalence used to refute the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only possible integer in the open range (0,2) is 1. The argument covers y = 0 and y = 1 as well as the interior of the interval.",
+      "clause": "universal-coverage",
+      "conclusion": "If the coverage claim held, r = 0 would force x + y = 1. Reflection gives 1 − x ∈ B, contradicting membership of y in the complement. Thus the zero obstruction proves ¬ claim for the entire universal target.",
+      "definitions": "The target uses the mixed Minkowski sum of B and [0,1] ∖ B with congruence encoded by integer translates.",
+      "dependencies": "Paper §2.1 p. 9, frozen Target.lean lines 17–19, upstream reflection and zero exclusion at lines 187–227 and claim/result at lines 377–388, and handoff Solution.lean lines 1–7.",
+      "hypotheses": "One summand has bounded partial quotients and the other belongs to the full closed-interval complement. The bounds on x and y give 0 < x + y < 2.",
+      "nonvacuity": "The summand sets are nonempty, and the obstruction applies to all their admissible pairs at r = 0.",
+      "quantifiers": "The outer quantifier ranges over all real r. The witnesses x, y and m may depend on r.",
+      "scope_and_credit": "Gravgaard and Lee proposed the positive conjecture. The cited TrureTuring result refutes it, and the handoff uses wishpool_disproof : ¬ wishpool_target_prop. Coverage of nonzero residues remains undetermined by the cited proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b63619d4cfc3e171bce9820c1fdaf11ea6a64b5d12ad30d047f90b3b6a614cc6",
+  "repository": "lean4human/L4H-20261214-114725-F12B-GravgaardLee2026Conjecture28",
+  "reviewer_operation": "site-review-qWgyTmrNwAZ2sZcWJJ7jBm7EzThLiMDBNHRP62fEetQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned PDF identifies Maiken Gravgaard and Ying Wai Lee as the authors and arXiv:2506.12513v2 as the 17 February 2026 version. Conjecture 2.8 is the display at the end of §2.1 on printed and PDF p. 9, immediately before §2.2. The Minkowski sum, set congruence and F≤k definitions on pp. 1–2 determine the operands and the meaning of coverage. Both registered languages faithfully render the unbounded union over k, its relative complement in the closed interval [0,1] and the universal coverage claim. The English topic text is in the frozen README and the Chinese topic text is in the saved registration. The original-conjecture reference names the two proposers, and the prior-solution reference credits TrureTuring at commit 4180091953eec0634b66744bd54bc841433bfea5. Its cited lines 328–375 prove equality of the limit union and stream union, and lines 377–388 declare the full target and its refutation. The two helper definitions in the frozen target have the same types and bodies as those used by the upstream claim, and the coverage bodies agree. The handoff changes the negated target to the negated upstream claim and applies D5.S1.Depth.ContinuedFractions.GravgaardLeeZeroResidue.result. The proof uses r = 0 after converting to fractional-part coverage. Reflection x ↦ 1 − x preserves B, so the only possible integer sum, 1, would require y ∈ B. This excludes the zero class for every admissible pair and refutes Conjecture 2.8 in full. The PDF page and the commit-local declaration and line ranges were verified from saved sources. The live HTML fragment and fresh Lean elaboration were outside this static review.",
+  "source_digest": "31e066dc38e5a1a0dd3c76b1a09fd68c190539a60d06be385d21a290dc48b1db",
+  "target_id": "proposition"
+}
